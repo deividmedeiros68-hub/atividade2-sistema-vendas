@@ -1,0 +1,21 @@
+export default class Pedido {
+  constructor(id, cliente, cep, itens = []) {
+    this.id = id;
+    this.cliente = cliente;
+    this.cep = cep;
+    this.itens = itens;
+  }
+
+  validarCEP() {
+    const cepLimpo = this.cep.replace(/\D/g, "");
+    if (!/^\d{8}$/.test(cepLimpo)) {
+      throw new Error("CEP inválido.");
+    }
+  }
+
+  calcularTotal() {
+    return this.itens.reduce((total, item) => {
+      return total + item.preco * item.quantidade;
+    }, 0);
+  }
+}

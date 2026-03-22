@@ -1,0 +1,15 @@
+Cadastrar produto:
+
+npm run cadastrar
+
+Listar produtos:
+
+npm run listar
+
+Calcular média de preços:
+
+npm run media
+
+Cadastrar pedido:
+
+npm run pedido
